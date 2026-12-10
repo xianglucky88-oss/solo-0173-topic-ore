@@ -1,0 +1,188 @@
+{
+  "name": "Topic Ore",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "text",
+      "responsibility": "词元归一、编号与语料指纹",
+      "path": "src/text"
+    },
+    {
+      "id": "counts",
+      "responsibility": "维护和独立重建计数",
+      "path": "src/counts"
+    },
+    {
+      "id": "sampler",
+      "responsibility": "折叠 Gibbs、随机状态及快照恢复",
+      "path": "src/sampler"
+    },
+    {
+      "id": "posterior",
+      "responsibility": "主题词和文档分布的解释",
+      "path": "src/posterior"
+    },
+    {
+      "id": "predict",
+      "responsibility": "固定主题的文本折入与评价",
+      "path": "src/predict"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "conservation",
+      "name": "训练计数守恒",
+      "entry": "createTopicChain().audit",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler"
+      ],
+      "steps": [
+        "多轮移除旧赋值再抽样",
+        "从赋值独立重建计数"
+      ],
+      "success": "21 个保留词元的归属恒定",
+      "failure": "非法迭代次数拒绝",
+      "verification": "npm run demo -- conservation"
+    },
+    {
+      "id": "resume",
+      "name": "检查点接续",
+      "entry": "createTopicChain",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "保存并 JSON 往返",
+        "两条链继续等长 sweep"
+      ],
+      "success": "检查点最终逐字段一致",
+      "failure": "更换语料后恢复拒绝",
+      "verification": "npm run demo -- resume"
+    },
+    {
+      "id": "posterior",
+      "name": "主题词与文档分布",
+      "entry": "createTopicChain().model",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "训练语料得到统计表",
+        "加先验生成两类分布"
+      ],
+      "success": "主题词行和文档行均归一",
+      "failure": "无有效词表拒绝",
+      "verification": "npm run demo -- posterior"
+    },
+    {
+      "id": "inference",
+      "name": "陌生文本推断",
+      "entry": "inferTopics",
+      "module_ids": [
+        "text",
+        "predict",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "词元归一为训练词号",
+        "用冻结词分布抽取局部主题"
+      ],
+      "success": "两词参与并记录一个未登录词",
+      "failure": "非法折入迭代参数拒绝",
+      "verification": "npm run demo -- inference"
+    },
+    {
+      "id": "completion",
+      "name": "隐藏文本评分",
+      "entry": "documentCompletion",
+      "module_ids": [
+        "text",
+        "predict",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "由观察文本拟合局部分布",
+        "按混合概率计隐藏词分"
+      ],
+      "success": "隐藏词概率可逐项复算",
+      "failure": "非法推断参数拒绝",
+      "verification": "npm run demo -- completion"
+    },
+    {
+      "id": "leading",
+      "name": "主题高概率词",
+      "entry": "leadingTerms",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "重建平滑词表",
+        "按主题内概率选头部"
+      ],
+      "success": "最高概率与独立行最大值一致",
+      "failure": "非法条目上限拒绝",
+      "verification": "npm run demo -- leading"
+    },
+    {
+      "id": "distinct",
+      "name": "主题辨识词",
+      "entry": "distinctTerms",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "比较指定主题与其他主题",
+        "按对数比输出"
+      ],
+      "success": "双主题词比可单项复算",
+      "failure": "越界主题拒绝",
+      "verification": "npm run demo -- distinct"
+    },
+    {
+      "id": "entropy",
+      "name": "主题不确定性",
+      "entry": "topicEntropy",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "取各主题平滑概率",
+        "按信息熵聚合"
+      ],
+      "success": "大于零且不超过均匀分布的上界",
+      "failure": "全未知的隐藏侧困惑度为空",
+      "verification": "npm run demo -- entropy"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "各维计数可能单独正确但彼此不一致",
+      "赋值和随机状态须落在同一个迭代边界",
+      "两类分布使用不同计数轴和分母",
+      "陌生词不能篡改训练词典或主题表",
+      "隐藏词不得参与主题比例推断",
+      "同概率词仍须可重放地决定顺序",
+      "最高主题概率未必最有区分度",
+      "平滑会让仅有少量计数的主题仍有分布不确定性"
+    ]
+  }
+}

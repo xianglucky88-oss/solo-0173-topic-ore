@@ -1,0 +1,44 @@
+{
+  "project_shape": "library",
+  "language": "JavaScript (ESM)",
+  "runtime": "Node.js 20.20.2",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "conservation",
+      "command": "npm run demo -- conservation"
+    },
+    {
+      "workflow_id": "resume",
+      "command": "npm run demo -- resume"
+    },
+    {
+      "workflow_id": "posterior",
+      "command": "npm run demo -- posterior"
+    },
+    {
+      "workflow_id": "inference",
+      "command": "npm run demo -- inference"
+    },
+    {
+      "workflow_id": "completion",
+      "command": "npm run demo -- completion"
+    },
+    {
+      "workflow_id": "leading",
+      "command": "npm run demo -- leading"
+    },
+    {
+      "workflow_id": "distinct",
+      "command": "npm run demo -- distinct"
+    },
+    {
+      "workflow_id": "entropy",
+      "command": "npm run demo -- entropy"
+    }
+  ]
+}
