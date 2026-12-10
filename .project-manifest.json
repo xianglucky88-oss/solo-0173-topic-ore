@@ -26,6 +26,11 @@
       "id": "predict",
       "responsibility": "固定主题的文本折入与评价",
       "path": "src/predict"
+    },
+    {
+      "id": "corpus",
+      "responsibility": "语料事务编辑、词项身份迁移和原始文本指纹",
+      "path": "src/corpus"
     }
   ],
   "workflows": [
@@ -171,6 +176,82 @@
       "success": "大于零且不超过均匀分布的上界",
       "failure": "全未知的隐藏侧困惑度为空",
       "verification": "npm run demo -- entropy"
+    },
+    {
+      "id": "sparse",
+      "name": "稀疏条件抽样",
+      "entry": "createTopicChain().sweepSparse",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior"
+      ],
+      "steps": [
+        "将条件概率分解为平滑、文档与词项三部分",
+        "通过质量树和活跃计数选择主题并复验恢复"
+      ],
+      "success": "17 个主题的稀疏抽样续跑逐字段一致，实际占用 26 个计数单元对比稠密 204 个",
+      "failure": "无效迭代参数拒绝",
+      "verification": "npm run demo -- sparse"
+    },
+    {
+      "id": "revisions",
+      "name": "语料版本迁移",
+      "entry": "createTopicChain().updateCorpus",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior",
+        "corpus"
+      ],
+      "steps": [
+        "重建词表并按文档、归一词项和出现顺序保留赋值",
+        "初始化新增位置并重建计数",
+        "新旧词表与检查点分别验证"
+      ],
+      "success": "移除 2 个位置，保留 2 个，初始化 4 个；恢复后继续抽样一致",
+      "failure": "非法语料变更拒绝",
+      "verification": "npm run demo -- revisions"
+    },
+    {
+      "id": "atomic",
+      "name": "语料事务回滚",
+      "entry": "createTopicChain().updateCorpus",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior",
+        "corpus"
+      ],
+      "steps": [
+        "构造冲突和清空语料的编辑",
+        "对照拒绝前后的赋值、词表、随机状态与迭代数"
+      ],
+      "success": "失败时源文本和检查点逐字段保持一致",
+      "failure": "重复或冲突编辑拒绝",
+      "verification": "npm run demo -- atomic"
+    },
+    {
+      "id": "legacy",
+      "name": "检查点版本迁移",
+      "entry": "createTopicChain",
+      "module_ids": [
+        "text",
+        "counts",
+        "sampler",
+        "posterior",
+        "corpus"
+      ],
+      "steps": [
+        "恢复版本 1 检查点后继续原抽样",
+        "保存版本 2 并验证原始文本身份"
+      ],
+      "success": "前缀完全一致，恢复后保存版本 2",
+      "failure": "原始文本改变后版本 2 检查点拒绝",
+      "verification": "npm run demo -- legacy"
     }
   ],
   "complexity": {
@@ -182,7 +263,11 @@
       "隐藏词不得参与主题比例推断",
       "同概率词仍须可重放地决定顺序",
       "最高主题概率未必最有区分度",
-      "平滑会让仅有少量计数的主题仍有分布不确定性"
+      "平滑会让仅有少量计数的主题仍有分布不确定性",
+      "平滑质量树与活跃计数必须同一版本，检查点恢复不能改变浮点求和次序",
+      "词频阈值变化会重编号全语料词项，必须保留对应原词的赋值",
+      "编辑校验、随机状态推进和计数重建须同时提交",
+      "原始文本身份与保留词元身份不同，版本迁移要保留历史兼容"
     ]
   }
 }

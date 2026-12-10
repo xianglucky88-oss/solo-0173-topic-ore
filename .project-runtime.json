@@ -39,6 +39,22 @@
     {
       "workflow_id": "entropy",
       "command": "npm run demo -- entropy"
+    },
+    {
+      "workflow_id": "sparse",
+      "command": "npm run demo -- sparse"
+    },
+    {
+      "workflow_id": "revisions",
+      "command": "npm run demo -- revisions"
+    },
+    {
+      "workflow_id": "atomic",
+      "command": "npm run demo -- atomic"
+    },
+    {
+      "workflow_id": "legacy",
+      "command": "npm run demo -- legacy"
     }
   ]
 }

@@ -20,6 +20,71 @@ function trained() {
   return chain.model();
 }
 const workflows = {
+  sparse() {
+    const options = { topics: 17, minOccurrences: 2 };
+    const chain = createTopicChain(documents, options, { seed: 19 });
+    const uninterrupted = createTopicChain(documents, options, { seed: 19 });
+    chain.sweepSparse(7);
+    const checkpoint = JSON.parse(JSON.stringify(chain.checkpoint()));
+    const resumed = createTopicChain(documents, options, { checkpoint });
+    resumed.sweepSparse(13);
+    uninterrupted.sweepSparse(20);
+    assert.deepEqual(resumed.checkpoint(), uninterrupted.checkpoint());
+    assert.ok(resumed.audit().conserved);
+    resumed.model().table.forEach((row) => close(row.reduce((a, b) => a + b, 0), 1));
+    assert.ok(resumed.storage().occupiedCells < resumed.storage().denseCells);
+    return { ...resumed.audit(), ...resumed.storage() };
+  },
+  revisions() {
+    const input = [{ id: 'a', text: 'root root leaf' }, { id: 'b', text: 'leaf soil' }];
+    const config = { topics: 5, minOccurrences: 2 };
+    const chain = createTopicChain(input, config, { seed: 19 });
+    chain.sweepSparse(3);
+    const before = chain.checkpoint();
+    const previous = chain.model();
+    const result = chain.updateCorpus({ upsert: [{ id: 'c', text: 'soil soil bark bark' }], remove: ['b'] });
+    assert.deepEqual(result, { preserved: 2, initialized: 4, discarded: 2, tokens: 6, vocabulary: 3, iteration: 3 });
+    assert.deepEqual(chain.checkpoint().assignments[0], before.assignments[0].slice(0, 2));
+    assert.deepEqual(previous.tokens, ['leaf', 'root']);
+    assert.deepEqual(chain.model().tokens, ['bark', 'root', 'soil']);
+    assert.ok(chain.audit().conserved);
+    const resumed = createTopicChain(chain.sourceDocuments(), config, { checkpoint: chain.checkpoint() });
+    chain.sweepSparse(5);
+    resumed.sweepSparse(5);
+    assert.deepEqual(chain.checkpoint(), resumed.checkpoint());
+    return result;
+  },
+  atomic() {
+    const chain = fresh();
+    chain.sweepSparse(3);
+    const before = chain.checkpoint();
+    const source = chain.sourceDocuments();
+    const snapshot = chain.model();
+    assert.throws(() => chain.updateCorpus({ remove: source.map(({ id }) => id) }), RangeError);
+    assert.throws(() => chain.updateCorpus({ remove: ['sky1'], upsert: [source[0]] }), RangeError);
+    assert.throws(() => chain.updateCorpus({ upsert: [{ id: 'soil1', text: 42 }] }), RangeError);
+    assert.deepEqual(chain.checkpoint(), before);
+    assert.deepEqual(chain.sourceDocuments(), source);
+    assert.deepEqual(chain.model(), snapshot);
+    const unchanged = chain.updateCorpus({});
+    assert.equal(unchanged.initialized, 0);
+    assert.deepEqual(chain.checkpoint(), before);
+    assert.ok(chain.audit().conserved);
+    return { tokens: unchanged.tokens, initialized: unchanged.initialized, iteration: unchanged.iteration };
+  },
+  legacy() {
+    const chain = fresh();
+    chain.sweep(6);
+    const { sourceSignature, ...saved } = chain.checkpoint();
+    const legacy = { ...saved, version: 1 };
+    const resumed = createTopicChain(documents, options, { checkpoint: legacy });
+    resumed.sweep(4);
+    chain.sweep(4);
+    assert.deepEqual(resumed.checkpoint(), chain.checkpoint());
+    const edited = documents.map((doc, i) => i === 0 ? { ...doc, text: doc.text.replace('ดาว', 'unseen') } : doc);
+    assert.throws(() => createTopicChain(edited, options, { checkpoint: chain.checkpoint() }), RangeError);
+    return { restoredVersion: resumed.checkpoint().version, iteration: resumed.checkpoint().iteration };
+  },
   conservation() {
     const chain = fresh();
     for (let i = 0; i < 10; i++) {
