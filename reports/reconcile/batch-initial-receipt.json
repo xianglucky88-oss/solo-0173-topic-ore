@@ -1,0 +1,26 @@
+{
+  "batchId": "initial-evidence",
+  "receivedAt": "2026-12-10T20:18:05.357Z",
+  "eventCount": 12,
+  "accepted": [
+    "alpha-north-orbit-3",
+    "alpha-north-star-3",
+    "alpha-north-satellite-2",
+    "alpha-north-light-provisional-0",
+    "beta-south-leaf-2",
+    "beta-south-root-3",
+    "beta-south-seed-3",
+    "beta-south-soil-3",
+    "gamma-east-light-2",
+    "gamma-east-orbit-3",
+    "gamma-east-satellite-2",
+    "gamma-east-star-3"
+  ],
+  "rejected": [],
+  "corrected": [],
+  "corroborated": [],
+  "supersededEvidenceIds": [],
+  "reportStatus": "published",
+  "reportError": null,
+  "evidenceHash": "fnv1a-b5113d6e"
+}

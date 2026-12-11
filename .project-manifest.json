@@ -31,6 +31,11 @@
       "id": "corpus",
       "responsibility": "语料事务编辑、词项身份迁移和原始文本指纹",
       "path": "src/corpus"
+    },
+    {
+      "id": "reconcile",
+      "responsibility": "多训练确认总量与站点证据登记、相容整数计数穷举、逐词后验范围、最优主题对应、等权平均榜首、更正优先级与补证差异查询",
+      "path": "src/reconcile"
     }
   ],
   "workflows": [
@@ -252,6 +257,26 @@
       "success": "前缀完全一致，恢复后保存版本 2",
       "failure": "原始文本改变后版本 2 检查点拒绝",
       "verification": "npm run demo -- legacy"
+    },
+    {
+      "id": "reconciliation-scenario",
+      "name": "多训练证据对账与补证差异",
+      "entry": "reconcileTrainings / EvidenceReconciliationSession",
+      "module_ids": [
+        "reconcile",
+        "posterior",
+        "counts"
+      ],
+      "steps": [
+        "登记训练确认总量、站点和结束检查点",
+        "穷举相容整数计数并计算逐词后验范围",
+        "枚举全部最优主题对应、平均榜首与并列见证",
+        "应用核实检查点更正并比较不同分批交接",
+        "查询补证造成的概率、对应和榜首变化"
+      ],
+      "success": "唯一证据表与原 Topic Ore 完整表在调用容差内一致，三种分批报告指纹相同",
+      "failure": "错引训练/检查点或计数冲突返回带来源的拒绝并保留上次有效报告",
+      "verification": "npm run reconcile:scenario && npm test"
     }
   ],
   "complexity": {

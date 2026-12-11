@@ -56,4 +56,16 @@ console.log(restored.audit(), restored.storage());
 
 `updateCorpus({ remove, upsert })` 对语料进行事务编辑。删除 ID 必须存在，新增或替换文档通过 `upsert` 指定，同一事务中 ID 不得冲突。词表按当前词频阈值重新计算，赋值按文档 ID、归一化词项和出现序号迁移。新增保留词元消耗随机数，删除或无效编辑不推进随机状态。语料更新不增加 sweep 次数。重新编码和计数重建在提交前完成，原模型快照仍可使用。版本 2 检查点另外绑定原始文本，仍可恢复版本 1 检查点。
 
-部署形态为进程内库。项目规格见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。合成演示覆盖公开接口和代表性边界，独立测试套件后续建设。
+## 多训练证据对账
+
+`src/reconcile/` 处理多个已结束训练共享词表和主题数时的不确定计数报告：以确认的主题行总量、词列总量和已采信站点计数为约束，穷举相容非负整数表，按各训练原有 `beta` 平滑计算逐词概率范围；以指定训练为参照，枚举每份计数实现下全部总重合量最优的主题一一对应，报告必然/可能对应、等权平均概率可达范围、可能/必然榜首和并列见证。证据会话登记训练、站点、结束检查点，执行核实检查点对同站暂记的更正优先级，并为错引、冲突保留原因与来源；支持不同分批交接等价比较和按训练/主题/词查询补证变化。
+
+```bash
+npm run reconcile:scenario   # 用项目自带语料生成三份真实训练的完整对账样例
+npm test                    # 运行 reconciliation 测试
+node src/reconcile/cli.js run --input bundle.json --output report.json --vault .local-reconcile
+```
+
+完整数据契约、API、拒绝码和输出字段见 [RECONCILIATION.md](RECONCILIATION.md)。样例报告在 `reports/reconcile/SUMMARY.md`，本地站点原文、逐词元赋值和完整计数表在 `.local-reconcile/`。
+
+部署形态为进程内库。项目规格见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。合成演示覆盖公开接口和代表性边界；`npm test` 运行新增的对账测试，完整项目测试套件仍在持续建设。

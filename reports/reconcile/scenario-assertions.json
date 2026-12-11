@@ -1,0 +1,94 @@
+{
+  "convergedTrainings": [
+    "train-alpha",
+    "train-beta",
+    "train-gamma"
+  ],
+  "baselineAlphaTableCount": 4,
+  "finalTableCounts": [
+    {
+      "trainingId": "train-alpha",
+      "tableCount": 1,
+      "unique": true,
+      "exhaustive": true
+    },
+    {
+      "trainingId": "train-beta",
+      "tableCount": 1,
+      "unique": true,
+      "exhaustive": true
+    },
+    {
+      "trainingId": "train-gamma",
+      "tableCount": 1,
+      "unique": true,
+      "exhaustive": true
+    }
+  ],
+  "finalCorrespondences": [
+    {
+      "reference": "train-alpha",
+      "other": "train-beta",
+      "necessaryPermutations": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "reference": "train-alpha",
+      "other": "train-gamma",
+      "necessaryPermutations": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "finalLeaders": [
+    {
+      "referenceTopic": 0,
+      "necessary": [
+        "orbit",
+        "star"
+      ],
+      "possible": [
+        "orbit",
+        "star"
+      ],
+      "tieWitnessCount": 1
+    },
+    {
+      "referenceTopic": 1,
+      "necessary": [
+        "root",
+        "seed",
+        "soil"
+      ],
+      "possible": [
+        "root",
+        "seed",
+        "soil"
+      ],
+      "tieWitnessCount": 1
+    }
+  ],
+  "rejectionCodes": [
+    "CORRECTION_PROTECTED",
+    "EVIDENCE_CONFLICT",
+    "UNKNOWN_TRAINING",
+    "CHECKPOINT_TRAINING_MISMATCH",
+    "COUNT_EXCEEDS_TOPIC_TOTAL"
+  ],
+  "batchHandoverEquivalent": true,
+  "outputs": {
+    "reportBaseline": "reports/reconcile/report-baseline.json",
+    "reportFinal": "reports/reconcile/report-final.json",
+    "diff": "reports/reconcile/diff-baseline-to-final.json",
+    "rejections": "reports/reconcile/evidence-rejections.json",
+    "batchComparison": "reports/reconcile/batch-handover-comparison.json",
+    "localVault": ".local-reconcile"
+  }
+}

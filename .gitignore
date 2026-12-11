@@ -8,6 +8,7 @@ dist/
 .env.*
 .envrc
 .direnv/
+.local-reconcile/
 !.env.example
 !.env.sample
 !.env.template

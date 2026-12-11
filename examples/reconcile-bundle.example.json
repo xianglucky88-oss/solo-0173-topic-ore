@@ -1,0 +1,46 @@
+{
+  "vocabulary": ["a", "b"],
+  "referenceTrainingId": "A",
+  "options": {
+    "tolerance": { "atol": 1e-12, "rtol": 1e-12 },
+    "generatedAt": "2026-12-10T12:00:00.000Z"
+  },
+  "trainings": [
+    {
+      "id": "A",
+      "topics": 2,
+      "beta": 1,
+      "confirmed": { "topicTotals": [2, 2], "wordTotals": [2, 2] }
+    },
+    {
+      "id": "B",
+      "topics": 2,
+      "beta": 1,
+      "confirmed": { "topicTotals": [2, 2], "wordTotals": [2, 2] }
+    }
+  ],
+  "checkpoints": [
+    { "id": "cp-A", "trainingId": "A", "siteId": "site-1", "status": "ended" },
+    { "id": "cp-B", "trainingId": "B", "siteId": "site-2", "status": "ended" }
+  ],
+  "batches": [
+    {
+      "id": "first-partial",
+      "events": [
+        { "id": "A00", "trainingId": "A", "siteId": "site-1", "checkpointId": "cp-A", "topic": 0, "wordIndex": 0, "count": 1 },
+        { "id": "A01", "trainingId": "A", "siteId": "site-1", "checkpointId": "cp-A", "topic": 0, "wordIndex": 1, "count": 1 }
+      ]
+    },
+    {
+      "id": "remaining",
+      "events": [
+        { "id": "A10", "trainingId": "A", "siteId": "site-1", "checkpointId": "cp-A", "topic": 1, "wordIndex": 0, "count": 1 },
+        { "id": "A11", "trainingId": "A", "siteId": "site-1", "checkpointId": "cp-A", "topic": 1, "wordIndex": 1, "count": 1 },
+        { "id": "B-all", "trainingId": "B", "siteId": "site-2", "checkpointId": "cp-B", "topic": 0, "wordIndex": 0, "count": 1 },
+        { "id": "B01", "trainingId": "B", "siteId": "site-2", "checkpointId": "cp-B", "topic": 0, "wordIndex": 1, "count": 1 },
+        { "id": "B10", "trainingId": "B", "siteId": "site-2", "checkpointId": "cp-B", "topic": 1, "wordIndex": 0, "count": 1 },
+        { "id": "B11", "trainingId": "B", "siteId": "site-2", "checkpointId": "cp-B", "topic": 1, "wordIndex": 1, "count": 1 }
+      ]
+    }
+  ]
+}

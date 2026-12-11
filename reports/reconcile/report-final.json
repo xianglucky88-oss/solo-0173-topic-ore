@@ -1,0 +1,7412 @@
+{
+  "schemaVersion": "topic-ore-reconciliation/v1",
+  "generatedAt": "2026-12-10T20:18:05.367Z",
+  "inputFingerprint": "fnv1a-0a2c54c9",
+  "evidenceFingerprint": "fnv1a-d7d31f61",
+  "referenceTrainingId": "train-alpha",
+  "vocabulary": [
+    "leaf",
+    "light",
+    "orbit",
+    "root",
+    "satellite",
+    "seed",
+    "soil",
+    "star"
+  ],
+  "topicCount": 2,
+  "tolerance": {
+    "atol": 1e-12,
+    "rtol": 1e-12
+  },
+  "completeness": {
+    "exhaustiveCountEnumeration": true,
+    "exhaustiveMatching": true,
+    "tableCounts": [
+      {
+        "trainingId": "train-alpha",
+        "tableCount": 1,
+        "unique": true,
+        "exhaustive": true
+      },
+      {
+        "trainingId": "train-beta",
+        "tableCount": 1,
+        "unique": true,
+        "exhaustive": true
+      },
+      {
+        "trainingId": "train-gamma",
+        "tableCount": 1,
+        "unique": true,
+        "exhaustive": true
+      }
+    ],
+    "globalCountRealizations": 1
+  },
+  "trainings": [
+    {
+      "id": "train-alpha",
+      "topicCount": 2,
+      "beta": 0.05,
+      "confirmed": {
+        "topicTotals": [
+          9,
+          12
+        ],
+        "wordTotals": [
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "source": {
+          "type": "audit-confirmed-totals",
+          "generatedAt": "2026-12-10T12:00:00.000Z"
+        }
+      },
+      "evidence": [
+        {
+          "id": "alpha-north-orbit-3",
+          "trainingId": "train-alpha",
+          "siteId": "station-north",
+          "checkpointId": "cp-alpha-station",
+          "topic": 0,
+          "wordIndex": 2,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "alpha-north-orbit-3",
+              "siteId": "station-north",
+              "checkpointId": "cp-alpha-station"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "alpha-north-star-3",
+          "trainingId": "train-alpha",
+          "siteId": "station-north",
+          "checkpointId": "cp-alpha-station",
+          "topic": 0,
+          "wordIndex": 7,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "alpha-north-star-3",
+              "siteId": "station-north",
+              "checkpointId": "cp-alpha-station"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "alpha-north-satellite-2",
+          "trainingId": "train-alpha",
+          "siteId": "station-north",
+          "checkpointId": "cp-alpha-station",
+          "topic": 0,
+          "wordIndex": 4,
+          "count": 2,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "alpha-north-satellite-2",
+              "siteId": "station-north",
+              "checkpointId": "cp-alpha-station"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "alpha-verified-light-correction-1",
+          "trainingId": "train-alpha",
+          "siteId": "station-north",
+          "checkpointId": "cp-alpha-verified",
+          "topic": 0,
+          "wordIndex": 1,
+          "count": 1,
+          "authority": "verified-end-checkpoint",
+          "status": "verified",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "alpha-verified-light-correction-1",
+              "siteId": "station-north",
+              "checkpointId": "cp-alpha-verified"
+            }
+          ],
+          "receivedAt": null
+        }
+      ],
+      "tableCount": 1,
+      "unique": true,
+      "exhaustive": true,
+      "convergence": {
+        "matched": true,
+        "cells": 16,
+        "tolerance": {
+          "atol": 1e-12,
+          "rtol": 1e-12
+        }
+      },
+      "probabilityRanges": [
+        {
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "topicTotal": 9,
+          "words": [
+            {
+              "wordIndex": 0,
+              "term": "leaf",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.005319148936170213,
+              "probabilityMax": 0.005319148936170213
+            },
+            {
+              "wordIndex": 1,
+              "term": "light",
+              "countMin": 1,
+              "countMax": 1,
+              "probabilityMin": 0.11170212765957446,
+              "probabilityMax": 0.11170212765957446
+            },
+            {
+              "wordIndex": 2,
+              "term": "orbit",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.324468085106383,
+              "probabilityMax": 0.324468085106383
+            },
+            {
+              "wordIndex": 3,
+              "term": "root",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.005319148936170213,
+              "probabilityMax": 0.005319148936170213
+            },
+            {
+              "wordIndex": 4,
+              "term": "satellite",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.2180851063829787,
+              "probabilityMax": 0.2180851063829787
+            },
+            {
+              "wordIndex": 5,
+              "term": "seed",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.005319148936170213,
+              "probabilityMax": 0.005319148936170213
+            },
+            {
+              "wordIndex": 6,
+              "term": "soil",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.005319148936170213,
+              "probabilityMax": 0.005319148936170213
+            },
+            {
+              "wordIndex": 7,
+              "term": "star",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.324468085106383,
+              "probabilityMax": 0.324468085106383
+            }
+          ]
+        },
+        {
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "topicTotal": 12,
+          "words": [
+            {
+              "wordIndex": 0,
+              "term": "leaf",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.16532258064516128,
+              "probabilityMax": 0.16532258064516128
+            },
+            {
+              "wordIndex": 1,
+              "term": "light",
+              "countMin": 1,
+              "countMax": 1,
+              "probabilityMin": 0.08467741935483872,
+              "probabilityMax": 0.08467741935483872
+            },
+            {
+              "wordIndex": 2,
+              "term": "orbit",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004032258064516129,
+              "probabilityMax": 0.004032258064516129
+            },
+            {
+              "wordIndex": 3,
+              "term": "root",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.24596774193548385,
+              "probabilityMax": 0.24596774193548385
+            },
+            {
+              "wordIndex": 4,
+              "term": "satellite",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004032258064516129,
+              "probabilityMax": 0.004032258064516129
+            },
+            {
+              "wordIndex": 5,
+              "term": "seed",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.24596774193548385,
+              "probabilityMax": 0.24596774193548385
+            },
+            {
+              "wordIndex": 6,
+              "term": "soil",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.24596774193548385,
+              "probabilityMax": 0.24596774193548385
+            },
+            {
+              "wordIndex": 7,
+              "term": "star",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004032258064516129,
+              "probabilityMax": 0.004032258064516129
+            }
+          ]
+        }
+      ],
+      "flatProbabilityRanges": [
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 0,
+          "term": "leaf",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.005319148936170213,
+          "probabilityMax": 0.005319148936170213
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 1,
+          "term": "light",
+          "countMin": 1,
+          "countMax": 1,
+          "probabilityMin": 0.11170212765957446,
+          "probabilityMax": 0.11170212765957446
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 2,
+          "term": "orbit",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.324468085106383,
+          "probabilityMax": 0.324468085106383
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 3,
+          "term": "root",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.005319148936170213,
+          "probabilityMax": 0.005319148936170213
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 4,
+          "term": "satellite",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.2180851063829787,
+          "probabilityMax": 0.2180851063829787
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 5,
+          "term": "seed",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.005319148936170213,
+          "probabilityMax": 0.005319148936170213
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 6,
+          "term": "soil",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.005319148936170213,
+          "probabilityMax": 0.005319148936170213
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 7,
+          "term": "star",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.324468085106383,
+          "probabilityMax": 0.324468085106383
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 0,
+          "term": "leaf",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.16532258064516128,
+          "probabilityMax": 0.16532258064516128
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 1,
+          "term": "light",
+          "countMin": 1,
+          "countMax": 1,
+          "probabilityMin": 0.08467741935483872,
+          "probabilityMax": 0.08467741935483872
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 2,
+          "term": "orbit",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004032258064516129,
+          "probabilityMax": 0.004032258064516129
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 3,
+          "term": "root",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.24596774193548385,
+          "probabilityMax": 0.24596774193548385
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 4,
+          "term": "satellite",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004032258064516129,
+          "probabilityMax": 0.004032258064516129
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 5,
+          "term": "seed",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.24596774193548385,
+          "probabilityMax": 0.24596774193548385
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 6,
+          "term": "soil",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.24596774193548385,
+          "probabilityMax": 0.24596774193548385
+        },
+        {
+          "trainingId": "train-alpha",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 7,
+          "term": "star",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004032258064516129,
+          "probabilityMax": 0.004032258064516129
+        }
+      ]
+    },
+    {
+      "id": "train-beta",
+      "topicCount": 2,
+      "beta": 0.05,
+      "confirmed": {
+        "topicTotals": [
+          11,
+          10
+        ],
+        "wordTotals": [
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "source": {
+          "type": "audit-confirmed-totals",
+          "generatedAt": "2026-12-10T12:00:00.000Z"
+        }
+      },
+      "evidence": [
+        {
+          "id": "beta-south-leaf-2",
+          "trainingId": "train-beta",
+          "siteId": "station-south",
+          "checkpointId": "cp-beta-south",
+          "topic": 0,
+          "wordIndex": 0,
+          "count": 2,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "beta-south-leaf-2",
+              "siteId": "station-south",
+              "checkpointId": "cp-beta-south"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "beta-south-root-3",
+          "trainingId": "train-beta",
+          "siteId": "station-south",
+          "checkpointId": "cp-beta-south",
+          "topic": 0,
+          "wordIndex": 3,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "beta-south-root-3",
+              "siteId": "station-south",
+              "checkpointId": "cp-beta-south"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "beta-south-seed-3",
+          "trainingId": "train-beta",
+          "siteId": "station-south",
+          "checkpointId": "cp-beta-south",
+          "topic": 0,
+          "wordIndex": 5,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "beta-south-seed-3",
+              "siteId": "station-south",
+              "checkpointId": "cp-beta-south"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "beta-south-soil-3",
+          "trainingId": "train-beta",
+          "siteId": "station-south",
+          "checkpointId": "cp-beta-south",
+          "topic": 0,
+          "wordIndex": 6,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "beta-south-soil-3",
+              "siteId": "station-south",
+              "checkpointId": "cp-beta-south"
+            }
+          ],
+          "receivedAt": null
+        }
+      ],
+      "tableCount": 1,
+      "unique": true,
+      "exhaustive": true,
+      "convergence": {
+        "matched": true,
+        "cells": 16,
+        "tolerance": {
+          "atol": 1e-12,
+          "rtol": 1e-12
+        }
+      },
+      "probabilityRanges": [
+        {
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "topicTotal": 11,
+          "words": [
+            {
+              "wordIndex": 0,
+              "term": "leaf",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.17982456140350875,
+              "probabilityMax": 0.17982456140350875
+            },
+            {
+              "wordIndex": 1,
+              "term": "light",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            },
+            {
+              "wordIndex": 2,
+              "term": "orbit",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            },
+            {
+              "wordIndex": 3,
+              "term": "root",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2675438596491228,
+              "probabilityMax": 0.2675438596491228
+            },
+            {
+              "wordIndex": 4,
+              "term": "satellite",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            },
+            {
+              "wordIndex": 5,
+              "term": "seed",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2675438596491228,
+              "probabilityMax": 0.2675438596491228
+            },
+            {
+              "wordIndex": 6,
+              "term": "soil",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2675438596491228,
+              "probabilityMax": 0.2675438596491228
+            },
+            {
+              "wordIndex": 7,
+              "term": "star",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            }
+          ]
+        },
+        {
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "topicTotal": 10,
+          "words": [
+            {
+              "wordIndex": 0,
+              "term": "leaf",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 1,
+              "term": "light",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.19711538461538458,
+              "probabilityMax": 0.19711538461538458
+            },
+            {
+              "wordIndex": 2,
+              "term": "orbit",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2932692307692307,
+              "probabilityMax": 0.2932692307692307
+            },
+            {
+              "wordIndex": 3,
+              "term": "root",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 4,
+              "term": "satellite",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.19711538461538458,
+              "probabilityMax": 0.19711538461538458
+            },
+            {
+              "wordIndex": 5,
+              "term": "seed",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 6,
+              "term": "soil",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 7,
+              "term": "star",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2932692307692307,
+              "probabilityMax": 0.2932692307692307
+            }
+          ]
+        }
+      ],
+      "flatProbabilityRanges": [
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 0,
+          "term": "leaf",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.17982456140350875,
+          "probabilityMax": 0.17982456140350875
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 1,
+          "term": "light",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 2,
+          "term": "orbit",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 3,
+          "term": "root",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2675438596491228,
+          "probabilityMax": 0.2675438596491228
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 4,
+          "term": "satellite",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 5,
+          "term": "seed",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2675438596491228,
+          "probabilityMax": 0.2675438596491228
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 6,
+          "term": "soil",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2675438596491228,
+          "probabilityMax": 0.2675438596491228
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 7,
+          "term": "star",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 0,
+          "term": "leaf",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 1,
+          "term": "light",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.19711538461538458,
+          "probabilityMax": 0.19711538461538458
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 2,
+          "term": "orbit",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2932692307692307,
+          "probabilityMax": 0.2932692307692307
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 3,
+          "term": "root",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 4,
+          "term": "satellite",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.19711538461538458,
+          "probabilityMax": 0.19711538461538458
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 5,
+          "term": "seed",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 6,
+          "term": "soil",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-beta",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 7,
+          "term": "star",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2932692307692307,
+          "probabilityMax": 0.2932692307692307
+        }
+      ]
+    },
+    {
+      "id": "train-gamma",
+      "topicCount": 2,
+      "beta": 0.05,
+      "confirmed": {
+        "topicTotals": [
+          10,
+          11
+        ],
+        "wordTotals": [
+          2,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "source": {
+          "type": "audit-confirmed-totals",
+          "generatedAt": "2026-12-10T12:00:00.000Z"
+        }
+      },
+      "evidence": [
+        {
+          "id": "gamma-east-light-2",
+          "trainingId": "train-gamma",
+          "siteId": "station-east",
+          "checkpointId": "cp-gamma-east",
+          "topic": 0,
+          "wordIndex": 1,
+          "count": 2,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "gamma-east-light-2",
+              "siteId": "station-east",
+              "checkpointId": "cp-gamma-east"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "gamma-east-orbit-3",
+          "trainingId": "train-gamma",
+          "siteId": "station-east",
+          "checkpointId": "cp-gamma-east",
+          "topic": 0,
+          "wordIndex": 2,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "gamma-east-orbit-3",
+              "siteId": "station-east",
+              "checkpointId": "cp-gamma-east"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "gamma-east-satellite-2",
+          "trainingId": "train-gamma",
+          "siteId": "station-east",
+          "checkpointId": "cp-gamma-east",
+          "topic": 0,
+          "wordIndex": 4,
+          "count": 2,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "gamma-east-satellite-2",
+              "siteId": "station-east",
+              "checkpointId": "cp-gamma-east"
+            }
+          ],
+          "receivedAt": null
+        },
+        {
+          "id": "gamma-east-star-3",
+          "trainingId": "train-gamma",
+          "siteId": "station-east",
+          "checkpointId": "cp-gamma-east",
+          "topic": 0,
+          "wordIndex": 7,
+          "count": 3,
+          "authority": "station-provisional",
+          "status": "provisional",
+          "batchId": null,
+          "sequence": null,
+          "sources": [
+            {
+              "type": "station-evidence",
+              "evidenceId": "gamma-east-star-3",
+              "siteId": "station-east",
+              "checkpointId": "cp-gamma-east"
+            }
+          ],
+          "receivedAt": null
+        }
+      ],
+      "tableCount": 1,
+      "unique": true,
+      "exhaustive": true,
+      "convergence": {
+        "matched": true,
+        "cells": 16,
+        "tolerance": {
+          "atol": 1e-12,
+          "rtol": 1e-12
+        }
+      },
+      "probabilityRanges": [
+        {
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "topicTotal": 10,
+          "words": [
+            {
+              "wordIndex": 0,
+              "term": "leaf",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 1,
+              "term": "light",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.19711538461538458,
+              "probabilityMax": 0.19711538461538458
+            },
+            {
+              "wordIndex": 2,
+              "term": "orbit",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2932692307692307,
+              "probabilityMax": 0.2932692307692307
+            },
+            {
+              "wordIndex": 3,
+              "term": "root",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 4,
+              "term": "satellite",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.19711538461538458,
+              "probabilityMax": 0.19711538461538458
+            },
+            {
+              "wordIndex": 5,
+              "term": "seed",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 6,
+              "term": "soil",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.004807692307692308,
+              "probabilityMax": 0.004807692307692308
+            },
+            {
+              "wordIndex": 7,
+              "term": "star",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2932692307692307,
+              "probabilityMax": 0.2932692307692307
+            }
+          ]
+        },
+        {
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "topicTotal": 11,
+          "words": [
+            {
+              "wordIndex": 0,
+              "term": "leaf",
+              "countMin": 2,
+              "countMax": 2,
+              "probabilityMin": 0.17982456140350875,
+              "probabilityMax": 0.17982456140350875
+            },
+            {
+              "wordIndex": 1,
+              "term": "light",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            },
+            {
+              "wordIndex": 2,
+              "term": "orbit",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            },
+            {
+              "wordIndex": 3,
+              "term": "root",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2675438596491228,
+              "probabilityMax": 0.2675438596491228
+            },
+            {
+              "wordIndex": 4,
+              "term": "satellite",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            },
+            {
+              "wordIndex": 5,
+              "term": "seed",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2675438596491228,
+              "probabilityMax": 0.2675438596491228
+            },
+            {
+              "wordIndex": 6,
+              "term": "soil",
+              "countMin": 3,
+              "countMax": 3,
+              "probabilityMin": 0.2675438596491228,
+              "probabilityMax": 0.2675438596491228
+            },
+            {
+              "wordIndex": 7,
+              "term": "star",
+              "countMin": 0,
+              "countMax": 0,
+              "probabilityMin": 0.0043859649122807015,
+              "probabilityMax": 0.0043859649122807015
+            }
+          ]
+        }
+      ],
+      "flatProbabilityRanges": [
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 0,
+          "term": "leaf",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 1,
+          "term": "light",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.19711538461538458,
+          "probabilityMax": 0.19711538461538458
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 2,
+          "term": "orbit",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2932692307692307,
+          "probabilityMax": 0.2932692307692307
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 3,
+          "term": "root",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 4,
+          "term": "satellite",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.19711538461538458,
+          "probabilityMax": 0.19711538461538458
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 5,
+          "term": "seed",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 6,
+          "term": "soil",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.004807692307692308,
+          "probabilityMax": 0.004807692307692308
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 0,
+          "topicLabel": "topic-0",
+          "wordIndex": 7,
+          "term": "star",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2932692307692307,
+          "probabilityMax": 0.2932692307692307
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 0,
+          "term": "leaf",
+          "countMin": 2,
+          "countMax": 2,
+          "probabilityMin": 0.17982456140350875,
+          "probabilityMax": 0.17982456140350875
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 1,
+          "term": "light",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 2,
+          "term": "orbit",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 3,
+          "term": "root",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2675438596491228,
+          "probabilityMax": 0.2675438596491228
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 4,
+          "term": "satellite",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 5,
+          "term": "seed",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2675438596491228,
+          "probabilityMax": 0.2675438596491228
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 6,
+          "term": "soil",
+          "countMin": 3,
+          "countMax": 3,
+          "probabilityMin": 0.2675438596491228,
+          "probabilityMax": 0.2675438596491228
+        },
+        {
+          "trainingId": "train-gamma",
+          "topic": 1,
+          "topicLabel": "topic-1",
+          "wordIndex": 7,
+          "term": "star",
+          "countMin": 0,
+          "countMax": 0,
+          "probabilityMin": 0.0043859649122807015,
+          "probabilityMax": 0.0043859649122807015
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "pairId": "train-alpha::train-beta",
+      "referenceTrainingId": "train-alpha",
+      "otherTrainingId": "train-beta",
+      "topicCount": 2,
+      "realizationCount": 1,
+      "matchingComplete": true,
+      "permutations": [
+        {
+          "permutation": [
+            1,
+            0
+          ],
+          "status": "necessary",
+          "occurrenceRealizations": 1,
+          "realizationCount": 1,
+          "occurrenceFrequency": 1,
+          "optimalOverlapMin": 1.8342952886016317,
+          "optimalOverlapMax": 1.8342952886016317,
+          "witnesses": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-beta",
+              "referenceTableIndex": 0,
+              "otherTableIndex": 0,
+              "referenceCounts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "otherCounts": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "permutation": [
+                1,
+                0
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ],
+      "necessaryPermutations": [
+        {
+          "permutation": [
+            1,
+            0
+          ],
+          "status": "necessary",
+          "occurrenceRealizations": 1,
+          "realizationCount": 1,
+          "occurrenceFrequency": 1,
+          "optimalOverlapMin": 1.8342952886016317,
+          "optimalOverlapMax": 1.8342952886016317,
+          "witnesses": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-beta",
+              "referenceTableIndex": 0,
+              "otherTableIndex": 0,
+              "referenceCounts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "otherCounts": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "permutation": [
+                1,
+                0
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ],
+      "possiblePermutations": [
+        {
+          "permutation": [
+            1,
+            0
+          ],
+          "status": "necessary",
+          "occurrenceRealizations": 1,
+          "realizationCount": 1,
+          "occurrenceFrequency": 1,
+          "optimalOverlapMin": 1.8342952886016317,
+          "optimalOverlapMax": 1.8342952886016317,
+          "witnesses": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-beta",
+              "referenceTableIndex": 0,
+              "otherTableIndex": 0,
+              "referenceCounts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "otherCounts": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "permutation": [
+                1,
+                0
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "referenceTopic": 0,
+          "otherTopic": 0,
+          "status": "impossible",
+          "possibleRealizations": 0,
+          "forcedOptimalRealizations": 0,
+          "realizationCount": 1
+        },
+        {
+          "referenceTopic": 0,
+          "otherTopic": 1,
+          "status": "necessary",
+          "possibleRealizations": 1,
+          "forcedOptimalRealizations": 1,
+          "realizationCount": 1
+        },
+        {
+          "referenceTopic": 1,
+          "otherTopic": 0,
+          "status": "necessary",
+          "possibleRealizations": 1,
+          "forcedOptimalRealizations": 1,
+          "realizationCount": 1
+        },
+        {
+          "referenceTopic": 1,
+          "otherTopic": 1,
+          "status": "impossible",
+          "possibleRealizations": 0,
+          "forcedOptimalRealizations": 0,
+          "realizationCount": 1
+        }
+      ],
+      "overlapRange": {
+        "min": 1.8342952886016317,
+        "max": 1.8342952886016317
+      }
+    },
+    {
+      "pairId": "train-alpha::train-gamma",
+      "referenceTrainingId": "train-alpha",
+      "otherTrainingId": "train-gamma",
+      "topicCount": 2,
+      "realizationCount": 1,
+      "matchingComplete": true,
+      "permutations": [
+        {
+          "permutation": [
+            0,
+            1
+          ],
+          "status": "necessary",
+          "occurrenceRealizations": 1,
+          "realizationCount": 1,
+          "occurrenceFrequency": 1,
+          "optimalOverlapMin": 1.8342952886016317,
+          "optimalOverlapMax": 1.8342952886016317,
+          "witnesses": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-gamma",
+              "referenceTableIndex": 0,
+              "otherTableIndex": 0,
+              "referenceCounts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "otherCounts": [
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "permutation": [
+                0,
+                1
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ],
+      "necessaryPermutations": [
+        {
+          "permutation": [
+            0,
+            1
+          ],
+          "status": "necessary",
+          "occurrenceRealizations": 1,
+          "realizationCount": 1,
+          "occurrenceFrequency": 1,
+          "optimalOverlapMin": 1.8342952886016317,
+          "optimalOverlapMax": 1.8342952886016317,
+          "witnesses": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-gamma",
+              "referenceTableIndex": 0,
+              "otherTableIndex": 0,
+              "referenceCounts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "otherCounts": [
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "permutation": [
+                0,
+                1
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ],
+      "possiblePermutations": [
+        {
+          "permutation": [
+            0,
+            1
+          ],
+          "status": "necessary",
+          "occurrenceRealizations": 1,
+          "realizationCount": 1,
+          "occurrenceFrequency": 1,
+          "optimalOverlapMin": 1.8342952886016317,
+          "optimalOverlapMax": 1.8342952886016317,
+          "witnesses": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-gamma",
+              "referenceTableIndex": 0,
+              "otherTableIndex": 0,
+              "referenceCounts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "otherCounts": [
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "permutation": [
+                0,
+                1
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "referenceTopic": 0,
+          "otherTopic": 0,
+          "status": "necessary",
+          "possibleRealizations": 1,
+          "forcedOptimalRealizations": 1,
+          "realizationCount": 1
+        },
+        {
+          "referenceTopic": 0,
+          "otherTopic": 1,
+          "status": "impossible",
+          "possibleRealizations": 0,
+          "forcedOptimalRealizations": 0,
+          "realizationCount": 1
+        },
+        {
+          "referenceTopic": 1,
+          "otherTopic": 0,
+          "status": "impossible",
+          "possibleRealizations": 0,
+          "forcedOptimalRealizations": 0,
+          "realizationCount": 1
+        },
+        {
+          "referenceTopic": 1,
+          "otherTopic": 1,
+          "status": "necessary",
+          "possibleRealizations": 1,
+          "forcedOptimalRealizations": 1,
+          "realizationCount": 1
+        }
+      ],
+      "overlapRange": {
+        "min": 1.8342952886016317,
+        "max": 1.8342952886016317
+      }
+    }
+  ],
+  "averageTopics": [
+    {
+      "referenceTopic": 0,
+      "ranges": [
+        {
+          "referenceTopic": 0,
+          "wordIndex": 0,
+          "term": "leaf",
+          "probabilityMin": 0.004978177850518277,
+          "probabilityMax": 0.004978177850518277,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 1,
+          "term": "light",
+          "probabilityMin": 0.16864429896344788,
+          "probabilityMax": 0.16864429896344788,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 2,
+          "term": "orbit",
+          "probabilityMin": 0.3036688488816148,
+          "probabilityMax": 0.3036688488816148,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 3,
+          "term": "root",
+          "probabilityMin": 0.004978177850518277,
+          "probabilityMax": 0.004978177850518277,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 4,
+          "term": "satellite",
+          "probabilityMin": 0.2041052918712493,
+          "probabilityMax": 0.2041052918712493,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 5,
+          "term": "seed",
+          "probabilityMin": 0.004978177850518277,
+          "probabilityMax": 0.004978177850518277,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 6,
+          "term": "soil",
+          "probabilityMin": 0.004978177850518277,
+          "probabilityMax": 0.004978177850518277,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 0,
+          "wordIndex": 7,
+          "term": "star",
+          "probabilityMin": 0.3036688488816148,
+          "probabilityMax": 0.3036688488816148,
+          "minWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        }
+      ],
+      "leaderStatuses": [
+        {
+          "wordIndex": 0,
+          "term": "leaf",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 1,
+          "term": "light",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 2,
+          "term": "orbit",
+          "status": "necessary"
+        },
+        {
+          "wordIndex": 3,
+          "term": "root",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 4,
+          "term": "satellite",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 5,
+          "term": "seed",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 6,
+          "term": "soil",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 7,
+          "term": "star",
+          "status": "necessary"
+        }
+      ],
+      "possibleLeaders": [
+        {
+          "wordIndex": 2,
+          "term": "orbit",
+          "witness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "wordIndex": 7,
+          "term": "star",
+          "witness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        }
+      ],
+      "necessaryLeaders": [
+        {
+          "wordIndex": 2,
+          "term": "orbit",
+          "witness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "wordIndex": 7,
+          "term": "star",
+          "witness": {
+            "referenceTopic": 0,
+            "averageProbabilities": [
+              0.004978177850518277,
+              0.16864429896344788,
+              0.3036688488816148,
+              0.004978177850518277,
+              0.2041052918712493,
+              0.004978177850518277,
+              0.004978177850518277,
+              0.3036688488816148
+            ],
+            "leaders": [
+              2,
+              7
+            ],
+            "tiedWords": [
+              2,
+              7
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        }
+      ],
+      "tieWitnesses": [
+        {
+          "referenceTopic": 0,
+          "averageProbabilities": [
+            0.004978177850518277,
+            0.16864429896344788,
+            0.3036688488816148,
+            0.004978177850518277,
+            0.2041052918712493,
+            0.004978177850518277,
+            0.004978177850518277,
+            0.3036688488816148
+          ],
+          "leaders": [
+            2,
+            7
+          ],
+          "tiedWords": [
+            2,
+            7
+          ],
+          "countsByTraining": [
+            {
+              "trainingId": "train-alpha",
+              "counts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "trainingId": "train-beta",
+              "counts": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            },
+            {
+              "trainingId": "train-gamma",
+              "counts": [
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ]
+            }
+          ],
+          "correspondences": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-beta",
+              "permutation": [
+                1,
+                0
+              ],
+              "overlap": 1.8342952886016317
+            },
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-gamma",
+              "permutation": [
+                0,
+                1
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "referenceTopic": 1,
+      "ranges": [
+        {
+          "referenceTopic": 1,
+          "wordIndex": 0,
+          "term": "leaf",
+          "probabilityMin": 0.17499056781739294,
+          "probabilityMax": 0.17499056781739294,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 1,
+          "term": "light",
+          "probabilityMin": 0.03114978305980004,
+          "probabilityMax": 0.03114978305980004,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 2,
+          "term": "orbit",
+          "probabilityMin": 0.00426806262969251,
+          "probabilityMax": 0.00426806262969251,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 3,
+          "term": "root",
+          "probabilityMin": 0.26035182041124316,
+          "probabilityMax": 0.26035182041124316,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 4,
+          "term": "satellite",
+          "probabilityMin": 0.00426806262969251,
+          "probabilityMax": 0.00426806262969251,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 5,
+          "term": "seed",
+          "probabilityMin": 0.26035182041124316,
+          "probabilityMax": 0.26035182041124316,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 6,
+          "term": "soil",
+          "probabilityMin": 0.26035182041124316,
+          "probabilityMax": 0.26035182041124316,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "referenceTopic": 1,
+          "wordIndex": 7,
+          "term": "star",
+          "probabilityMin": 0.00426806262969251,
+          "probabilityMax": 0.00426806262969251,
+          "minWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          },
+          "maxWitness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        }
+      ],
+      "leaderStatuses": [
+        {
+          "wordIndex": 0,
+          "term": "leaf",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 1,
+          "term": "light",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 2,
+          "term": "orbit",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 3,
+          "term": "root",
+          "status": "necessary"
+        },
+        {
+          "wordIndex": 4,
+          "term": "satellite",
+          "status": "impossible"
+        },
+        {
+          "wordIndex": 5,
+          "term": "seed",
+          "status": "necessary"
+        },
+        {
+          "wordIndex": 6,
+          "term": "soil",
+          "status": "necessary"
+        },
+        {
+          "wordIndex": 7,
+          "term": "star",
+          "status": "impossible"
+        }
+      ],
+      "possibleLeaders": [
+        {
+          "wordIndex": 3,
+          "term": "root",
+          "witness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "wordIndex": 5,
+          "term": "seed",
+          "witness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "wordIndex": 6,
+          "term": "soil",
+          "witness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        }
+      ],
+      "necessaryLeaders": [
+        {
+          "wordIndex": 3,
+          "term": "root",
+          "witness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "wordIndex": 5,
+          "term": "seed",
+          "witness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        },
+        {
+          "wordIndex": 6,
+          "term": "soil",
+          "witness": {
+            "referenceTopic": 1,
+            "averageProbabilities": [
+              0.17499056781739294,
+              0.03114978305980004,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.00426806262969251,
+              0.26035182041124316,
+              0.26035182041124316,
+              0.00426806262969251
+            ],
+            "leaders": [
+              3,
+              5,
+              6
+            ],
+            "tiedWords": [
+              3,
+              5,
+              6
+            ],
+            "countsByTraining": [
+              {
+                "trainingId": "train-alpha",
+                "counts": [
+                  [
+                    0,
+                    1,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-beta",
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "trainingId": "train-gamma",
+                "counts": [
+                  [
+                    0,
+                    2,
+                    3,
+                    0,
+                    2,
+                    0,
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    3,
+                    0,
+                    3,
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "correspondences": [
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-beta",
+                "permutation": [
+                  1,
+                  0
+                ],
+                "overlap": 1.8342952886016317
+              },
+              {
+                "referenceTrainingId": "train-alpha",
+                "otherTrainingId": "train-gamma",
+                "permutation": [
+                  0,
+                  1
+                ],
+                "overlap": 1.8342952886016317
+              }
+            ]
+          }
+        }
+      ],
+      "tieWitnesses": [
+        {
+          "referenceTopic": 1,
+          "averageProbabilities": [
+            0.17499056781739294,
+            0.03114978305980004,
+            0.00426806262969251,
+            0.26035182041124316,
+            0.00426806262969251,
+            0.26035182041124316,
+            0.26035182041124316,
+            0.00426806262969251
+          ],
+          "leaders": [
+            3,
+            5,
+            6
+          ],
+          "tiedWords": [
+            3,
+            5,
+            6
+          ],
+          "countsByTraining": [
+            {
+              "trainingId": "train-alpha",
+              "counts": [
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ]
+            },
+            {
+              "trainingId": "train-beta",
+              "counts": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            },
+            {
+              "trainingId": "train-gamma",
+              "counts": [
+                [
+                  0,
+                  2,
+                  3,
+                  0,
+                  2,
+                  0,
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  3,
+                  3,
+                  0
+                ]
+              ]
+            }
+          ],
+          "correspondences": [
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-beta",
+              "permutation": [
+                1,
+                0
+              ],
+              "overlap": 1.8342952886016317
+            },
+            {
+              "referenceTrainingId": "train-alpha",
+              "otherTrainingId": "train-gamma",
+              "permutation": [
+                0,
+                1
+              ],
+              "overlap": 1.8342952886016317
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "query": null
+}

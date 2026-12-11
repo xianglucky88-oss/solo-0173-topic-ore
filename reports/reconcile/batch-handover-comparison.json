@@ -1,0 +1,688 @@
+{
+  "equivalent": true,
+  "reportFingerprints": [
+    "fnv1a-6c264366",
+    "fnv1a-6c264366",
+    "fnv1a-6c264366"
+  ],
+  "effectiveEvidenceHashes": [
+    "fnv1a-a4a7936f",
+    "fnv1a-a4a7936f",
+    "fnv1a-a4a7936f"
+  ],
+  "handovers": [
+    {
+      "id": "actual-two-chunks",
+      "reportFingerprint": "fnv1a-6c264366",
+      "rejectionCount": 5,
+      "batches": [
+        {
+          "batchId": "initial-evidence",
+          "accepted": [
+            "alpha-north-orbit-3",
+            "alpha-north-star-3",
+            "alpha-north-satellite-2",
+            "alpha-north-light-provisional-0",
+            "beta-south-leaf-2",
+            "beta-south-root-3",
+            "beta-south-seed-3",
+            "beta-south-soil-3",
+            "gamma-east-light-2",
+            "gamma-east-orbit-3",
+            "gamma-east-satellite-2",
+            "gamma-east-star-3"
+          ],
+          "corrected": [],
+          "rejected": [],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-b5113d6e"
+        },
+        {
+          "batchId": "chunk-correction",
+          "accepted": [
+            "alpha-verified-light-correction-1"
+          ],
+          "corrected": [
+            {
+              "evidenceId": "alpha-verified-light-correction-1",
+              "key": "train-alpha\u00000\u00001",
+              "previousCount": 0,
+              "nextCount": 1
+            }
+          ],
+          "rejected": [],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        },
+        {
+          "batchId": "chunk-rest",
+          "accepted": [],
+          "corrected": [],
+          "rejected": [
+            {
+              "code": "CORRECTION_PROTECTED",
+              "evidenceId": "alpha-light-resend-old-provisional",
+              "reason": "同站核实结束检查点已更正该计数；之后重发的暂记计数不能覆盖更正。",
+              "sources": [
+                {
+                  "type": "verified-correction",
+                  "evidenceIds": [
+                    "alpha-verified-light-correction-1"
+                  ],
+                  "checkpointId": "cp-alpha-verified",
+                  "siteId": "station-north",
+                  "count": 1
+                },
+                {
+                  "type": "resend",
+                  "evidenceId": "alpha-light-resend-old-provisional",
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "code": "EVIDENCE_CONFLICT",
+              "evidenceId": "alpha-orbit-conflicting-reports",
+              "reason": "新计数与同一键上已采信的其他证据冲突；未采信新值，保留既有有效证据与报告。",
+              "sources": [
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-orbit-3"
+                  ],
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 3
+                },
+                {
+                  "type": "incoming-evidence",
+                  "evidenceId": "alpha-orbit-conflicting-reports",
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "code": "UNKNOWN_TRAINING",
+              "evidenceId": "wrong-training-reference",
+              "reason": "证据引用了未登记或错误的训练；不能计入任何已确认训练。",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "wrong-training-reference",
+                  "field": "trainingId",
+                  "value": "train-does-not-exist"
+                },
+                {
+                  "type": "registered-training-ids",
+                  "values": [
+                    "train-alpha",
+                    "train-beta",
+                    "train-gamma"
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "CHECKPOINT_TRAINING_MISMATCH",
+              "evidenceId": "cross-training-checkpoint-reference",
+              "reason": "检查点属于另一个训练；错引检查点不能作为本训练证据，也不会覆盖上一次有效报告。",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "cross-training-checkpoint-reference",
+                  "trainingId": "train-alpha",
+                  "checkpointId": "cp-beta-south"
+                },
+                {
+                  "type": "checkpoint",
+                  "checkpointId": "cp-beta-south",
+                  "trainingId": "train-beta",
+                  "siteId": "station-south"
+                },
+                {
+                  "type": "training",
+                  "trainingId": "train-alpha",
+                  "confirmedSource": {
+                    "type": "audit-confirmed-totals",
+                    "generatedAt": "2026-12-10T12:00:00.000Z"
+                  }
+                }
+              ]
+            },
+            {
+              "code": "COUNT_EXCEEDS_TOPIC_TOTAL",
+              "evidenceId": "alpha-count-exceeds-topic-total",
+              "reason": "该计数与已确认总数或其他已采信证据不能同时成立。具体原因：Fixed count at topic 0, word 0 (10) exceeds confirmed topic total 9",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "alpha-count-exceeds-topic-total",
+                  "trainingId": "train-alpha",
+                  "topic": 0,
+                  "wordIndex": 0,
+                  "count": 10,
+                  "siteId": "station-north",
+                  "checkpointId": "cp-alpha-station"
+                },
+                {
+                  "type": "confirmed-totals",
+                  "trainingId": "train-alpha",
+                  "topicTotals": [
+                    9,
+                    12
+                  ],
+                  "wordTotals": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    2,
+                    3,
+                    3,
+                    3
+                  ]
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-orbit-3"
+                  ],
+                  "key": "train-alpha\u00000\u00002",
+                  "count": 3
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-star-3"
+                  ],
+                  "key": "train-alpha\u00000\u00007",
+                  "count": 3
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-satellite-2"
+                  ],
+                  "key": "train-alpha\u00000\u00004",
+                  "count": 2
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-verified-light-correction-1"
+                  ],
+                  "key": "train-alpha\u00000\u00001",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        }
+      ]
+    },
+    {
+      "id": "one-batch",
+      "reportFingerprint": "fnv1a-6c264366",
+      "rejectionCount": 5,
+      "batches": [
+        {
+          "batchId": "initial-evidence",
+          "accepted": [
+            "alpha-north-orbit-3",
+            "alpha-north-star-3",
+            "alpha-north-satellite-2",
+            "alpha-north-light-provisional-0",
+            "beta-south-leaf-2",
+            "beta-south-root-3",
+            "beta-south-seed-3",
+            "beta-south-soil-3",
+            "gamma-east-light-2",
+            "gamma-east-orbit-3",
+            "gamma-east-satellite-2",
+            "gamma-east-star-3"
+          ],
+          "corrected": [],
+          "rejected": [],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-b5113d6e"
+        },
+        {
+          "batchId": "all-supplement",
+          "accepted": [
+            "alpha-verified-light-correction-1"
+          ],
+          "corrected": [
+            {
+              "evidenceId": "alpha-verified-light-correction-1",
+              "key": "train-alpha\u00000\u00001",
+              "previousCount": 0,
+              "nextCount": 1
+            }
+          ],
+          "rejected": [
+            {
+              "code": "CORRECTION_PROTECTED",
+              "evidenceId": "alpha-light-resend-old-provisional",
+              "reason": "同站核实结束检查点已更正该计数；之后重发的暂记计数不能覆盖更正。",
+              "sources": [
+                {
+                  "type": "verified-correction",
+                  "evidenceIds": [
+                    "alpha-verified-light-correction-1"
+                  ],
+                  "checkpointId": "cp-alpha-verified",
+                  "siteId": "station-north",
+                  "count": 1
+                },
+                {
+                  "type": "resend",
+                  "evidenceId": "alpha-light-resend-old-provisional",
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "code": "EVIDENCE_CONFLICT",
+              "evidenceId": "alpha-orbit-conflicting-reports",
+              "reason": "新计数与同一键上已采信的其他证据冲突；未采信新值，保留既有有效证据与报告。",
+              "sources": [
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-orbit-3"
+                  ],
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 3
+                },
+                {
+                  "type": "incoming-evidence",
+                  "evidenceId": "alpha-orbit-conflicting-reports",
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "code": "UNKNOWN_TRAINING",
+              "evidenceId": "wrong-training-reference",
+              "reason": "证据引用了未登记或错误的训练；不能计入任何已确认训练。",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "wrong-training-reference",
+                  "field": "trainingId",
+                  "value": "train-does-not-exist"
+                },
+                {
+                  "type": "registered-training-ids",
+                  "values": [
+                    "train-alpha",
+                    "train-beta",
+                    "train-gamma"
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "CHECKPOINT_TRAINING_MISMATCH",
+              "evidenceId": "cross-training-checkpoint-reference",
+              "reason": "检查点属于另一个训练；错引检查点不能作为本训练证据，也不会覆盖上一次有效报告。",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "cross-training-checkpoint-reference",
+                  "trainingId": "train-alpha",
+                  "checkpointId": "cp-beta-south"
+                },
+                {
+                  "type": "checkpoint",
+                  "checkpointId": "cp-beta-south",
+                  "trainingId": "train-beta",
+                  "siteId": "station-south"
+                },
+                {
+                  "type": "training",
+                  "trainingId": "train-alpha",
+                  "confirmedSource": {
+                    "type": "audit-confirmed-totals",
+                    "generatedAt": "2026-12-10T12:00:00.000Z"
+                  }
+                }
+              ]
+            },
+            {
+              "code": "COUNT_EXCEEDS_TOPIC_TOTAL",
+              "evidenceId": "alpha-count-exceeds-topic-total",
+              "reason": "该计数与已确认总数或其他已采信证据不能同时成立。具体原因：Fixed count at topic 0, word 0 (10) exceeds confirmed topic total 9",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "alpha-count-exceeds-topic-total",
+                  "trainingId": "train-alpha",
+                  "topic": 0,
+                  "wordIndex": 0,
+                  "count": 10,
+                  "siteId": "station-north",
+                  "checkpointId": "cp-alpha-station"
+                },
+                {
+                  "type": "confirmed-totals",
+                  "trainingId": "train-alpha",
+                  "topicTotals": [
+                    9,
+                    12
+                  ],
+                  "wordTotals": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    2,
+                    3,
+                    3,
+                    3
+                  ]
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-orbit-3"
+                  ],
+                  "key": "train-alpha\u00000\u00002",
+                  "count": 3
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-star-3"
+                  ],
+                  "key": "train-alpha\u00000\u00007",
+                  "count": 3
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-satellite-2"
+                  ],
+                  "key": "train-alpha\u00000\u00004",
+                  "count": 2
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-verified-light-correction-1"
+                  ],
+                  "key": "train-alpha\u00000\u00001",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        }
+      ]
+    },
+    {
+      "id": "event-by-event",
+      "reportFingerprint": "fnv1a-6c264366",
+      "rejectionCount": 5,
+      "batches": [
+        {
+          "batchId": "initial-evidence",
+          "accepted": [
+            "alpha-north-orbit-3",
+            "alpha-north-star-3",
+            "alpha-north-satellite-2",
+            "alpha-north-light-provisional-0",
+            "beta-south-leaf-2",
+            "beta-south-root-3",
+            "beta-south-seed-3",
+            "beta-south-soil-3",
+            "gamma-east-light-2",
+            "gamma-east-orbit-3",
+            "gamma-east-satellite-2",
+            "gamma-east-star-3"
+          ],
+          "corrected": [],
+          "rejected": [],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-b5113d6e"
+        },
+        {
+          "batchId": "event-batch-1",
+          "accepted": [
+            "alpha-verified-light-correction-1"
+          ],
+          "corrected": [
+            {
+              "evidenceId": "alpha-verified-light-correction-1",
+              "key": "train-alpha\u00000\u00001",
+              "previousCount": 0,
+              "nextCount": 1
+            }
+          ],
+          "rejected": [],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        },
+        {
+          "batchId": "event-batch-2",
+          "accepted": [],
+          "corrected": [],
+          "rejected": [
+            {
+              "code": "CORRECTION_PROTECTED",
+              "evidenceId": "alpha-light-resend-old-provisional",
+              "reason": "同站核实结束检查点已更正该计数；之后重发的暂记计数不能覆盖更正。",
+              "sources": [
+                {
+                  "type": "verified-correction",
+                  "evidenceIds": [
+                    "alpha-verified-light-correction-1"
+                  ],
+                  "checkpointId": "cp-alpha-verified",
+                  "siteId": "station-north",
+                  "count": 1
+                },
+                {
+                  "type": "resend",
+                  "evidenceId": "alpha-light-resend-old-provisional",
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 0
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        },
+        {
+          "batchId": "event-batch-3",
+          "accepted": [],
+          "corrected": [],
+          "rejected": [
+            {
+              "code": "EVIDENCE_CONFLICT",
+              "evidenceId": "alpha-orbit-conflicting-reports",
+              "reason": "新计数与同一键上已采信的其他证据冲突；未采信新值，保留既有有效证据与报告。",
+              "sources": [
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-orbit-3"
+                  ],
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 3
+                },
+                {
+                  "type": "incoming-evidence",
+                  "evidenceId": "alpha-orbit-conflicting-reports",
+                  "checkpointId": "cp-alpha-station",
+                  "siteId": "station-north",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        },
+        {
+          "batchId": "event-batch-4",
+          "accepted": [],
+          "corrected": [],
+          "rejected": [
+            {
+              "code": "UNKNOWN_TRAINING",
+              "evidenceId": "wrong-training-reference",
+              "reason": "证据引用了未登记或错误的训练；不能计入任何已确认训练。",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "wrong-training-reference",
+                  "field": "trainingId",
+                  "value": "train-does-not-exist"
+                },
+                {
+                  "type": "registered-training-ids",
+                  "values": [
+                    "train-alpha",
+                    "train-beta",
+                    "train-gamma"
+                  ]
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        },
+        {
+          "batchId": "event-batch-5",
+          "accepted": [],
+          "corrected": [],
+          "rejected": [
+            {
+              "code": "CHECKPOINT_TRAINING_MISMATCH",
+              "evidenceId": "cross-training-checkpoint-reference",
+              "reason": "检查点属于另一个训练；错引检查点不能作为本训练证据，也不会覆盖上一次有效报告。",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "cross-training-checkpoint-reference",
+                  "trainingId": "train-alpha",
+                  "checkpointId": "cp-beta-south"
+                },
+                {
+                  "type": "checkpoint",
+                  "checkpointId": "cp-beta-south",
+                  "trainingId": "train-beta",
+                  "siteId": "station-south"
+                },
+                {
+                  "type": "training",
+                  "trainingId": "train-alpha",
+                  "confirmedSource": {
+                    "type": "audit-confirmed-totals",
+                    "generatedAt": "2026-12-10T12:00:00.000Z"
+                  }
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        },
+        {
+          "batchId": "event-batch-6",
+          "accepted": [],
+          "corrected": [],
+          "rejected": [
+            {
+              "code": "COUNT_EXCEEDS_TOPIC_TOTAL",
+              "evidenceId": "alpha-count-exceeds-topic-total",
+              "reason": "该计数与已确认总数或其他已采信证据不能同时成立。具体原因：Fixed count at topic 0, word 0 (10) exceeds confirmed topic total 9",
+              "sources": [
+                {
+                  "type": "evidence",
+                  "evidenceId": "alpha-count-exceeds-topic-total",
+                  "trainingId": "train-alpha",
+                  "topic": 0,
+                  "wordIndex": 0,
+                  "count": 10,
+                  "siteId": "station-north",
+                  "checkpointId": "cp-alpha-station"
+                },
+                {
+                  "type": "confirmed-totals",
+                  "trainingId": "train-alpha",
+                  "topicTotals": [
+                    9,
+                    12
+                  ],
+                  "wordTotals": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    2,
+                    3,
+                    3,
+                    3
+                  ]
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-orbit-3"
+                  ],
+                  "key": "train-alpha\u00000\u00002",
+                  "count": 3
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-star-3"
+                  ],
+                  "key": "train-alpha\u00000\u00007",
+                  "count": 3
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-north-satellite-2"
+                  ],
+                  "key": "train-alpha\u00000\u00004",
+                  "count": 2
+                },
+                {
+                  "type": "accepted-evidence",
+                  "evidenceIds": [
+                    "alpha-verified-light-correction-1"
+                  ],
+                  "key": "train-alpha\u00000\u00001",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "reportStatus": "published",
+          "evidenceHash": "fnv1a-a4a7936f"
+        }
+      ]
+    }
+  ]
+}
