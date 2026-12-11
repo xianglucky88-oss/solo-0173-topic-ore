@@ -4,7 +4,8 @@ function close(value, expected, tolerance = 1e-8) {
   assert.ok(Math.abs(value - expected) <= tolerance, `Expected ${value} within ${tolerance} of ${expected}`);
 }
 
-import { createTopicChain, inferTopics, documentCompletion, leadingTerms, distinctTerms, topicEntropy } from '../src/index.js';
+import { createTopicChain, inferTopics, documentCompletion, leadingTerms, distinctTerms, topicEntropy,
+  createFederatedRun, restoreFederatedRun, repartitionRun, decideCategorical, weightEvidence } from '../src/index.js';
 
 const documents = [
   { id: 'sky1', text: 'ดาว star orbit star light orbit' },
@@ -150,6 +151,79 @@ const workflows = {
     assert.ok(summary.every(({ entropy }) => entropy > 0 && entropy <= Math.log(model.tokens.length)));
     assert.equal(documentCompletion(model, 'unknown', 'oov').perplexity, null);
     return summary;
+  },
+  federatedExact() {
+    // Distributed endpoints with exact aggregate evidence reproduce the dense
+    // centralized sweep token-for-token without moving raw text.
+    const partitions = [['sky1', 'soil1'], ['sky2'], ['soil2']];
+    const central = createTopicChain(documents, options, { seed: 19 });
+    central.sweep(6);
+    const fed = createFederatedRun(documents, options, { seed: 19, partitions, evidence: { mode: 'exact' } });
+    fed.sweep(6);
+    assert.deepEqual(fed.assignments(), central.checkpoint().assignments);
+    assert.equal(fed.randomState(), central.checkpoint().randomState);
+    const report = fed.reconcile(0);
+    assert.ok(report.matchesCentralized && report.pending === 0 && report.maxTopicWordDeviation === 0);
+    return { stations: fed.stationCount, pending: report.pending, maxDeviation: report.maxTopicWordDeviation };
+  },
+  federatedInterval() {
+    // Only closed-interval weight evidence is available: confirm draws robust to
+    // every compatible weight vector and keep genuinely ambiguous tokens pending,
+    // reporting which weights' precision would remove the ambiguity.
+    const fed = createFederatedRun(documents, options, { seed: 19, evidence: { mode: 'interval', radius: 2 } });
+    const out = fed.sweep(3);
+    const report = fed.reconcile(1e-9);
+    assert.ok(report.matchesCentralized, 'confirmed token disagrees with centralized truth');
+    assert.equal(report.checked + report.pending, fed.layout.length);
+    const sample = fed.pending()[0];
+    assert.ok(sample.possible.length >= 2 && Array.isArray(sample.evidenceTopics));
+    // Precise evidence arrives: replay the original random position, no redraw.
+    const before = fed.randomState();
+    const resolved = fed.resolvePending();
+    assert.equal(fed.randomState(), before);
+    assert.ok(fed.reconcile(0).matchesCentralized);
+    return { rounds: out.rounds, resolved: resolved.resolved.length, remaining: resolved.remaining.length };
+  },
+  federatedHandoff() {
+    // A text-free handoff resumes on new endpoints, then continues identically;
+    // re-partitioning the same evidence leaves the confirmed/pending boundary.
+    const splitA = [['sky1'], ['sky2', 'soil1'], ['soil2']];
+    const fed = createFederatedRun(documents, options, { seed: 19, partitions: splitA, evidence: { mode: 'interval', radius: 1 } });
+    fed.sweep(3);
+    const saved = fed.handoff();
+    const localDocs = Object.fromEntries(saved.names.map((name, s) =>
+      [name, splitA[s].map((id) => documents.find((d) => d.id === id))]));
+    const resumed = restoreFederatedRun(JSON.parse(JSON.stringify(saved)), localDocs);
+    fed.sweep(2);
+    resumed.sweep(2);
+    assert.deepEqual(resumed.assignments(), fed.assignments());
+    assert.deepEqual(resumed.randomState(), fed.randomState());
+    const splitB = [['sky1', 'sky2'], ['soil1', 'soil2']];
+    // Re-partition at the same handoff iteration: the confirmed/pending boundary
+    // must be identical to a fresh run built directly under the new split.
+    const rep = repartitionRun(JSON.parse(JSON.stringify(saved)), documents, splitB);
+    const expectedBoundary = createFederatedRun(documents, options, { seed: 19, partitions: splitA, evidence: { mode: 'interval', radius: 1 } });
+    expectedBoundary.sweep(3);
+    assert.deepEqual(rep.pending().map((p) => p.position), expectedBoundary.pending().map((p) => p.position));
+    // Both then continue in lockstep from the shared RNG position.
+    fed.sweep(2);
+    resumed.sweep(2);
+    assert.deepEqual(resumed.assignments(), fed.assignments());
+    assert.deepEqual(resumed.randomState(), fed.randomState());
+    return { stations: resumed.stationCount, pendingBoundary: rep.pending().length };
+  },
+  federatedDecision() {
+    // The pure interval-categorical decision: exact points follow the
+    // centralized boundary rule; a straddling interval stays pending with the
+    // disambiguating weights named.
+    const exact = weightEvidence([{ approx: 0.25, lo: 0.25, hi: 0.25 }, { approx: 0.75, lo: 0.75, hi: 0.75 }]);
+    assert.equal(decideCategorical(exact, 0.25).topic, 1);
+    const wide = weightEvidence([{ approx: 1, lo: 0.4, hi: 1.6 }, { approx: 1, lo: 1, hi: 1 }]);
+    const pending = decideCategorical(wide, 0.5);
+    assert.equal(pending.status, 'pending');
+    assert.deepEqual(pending.possible, [0, 1]);
+    assert.ok(pending.evidenceTopics.includes(0));
+    return { status: pending.status, possible: pending.possible, evidenceTopics: pending.evidenceTopics };
   },
 };
 

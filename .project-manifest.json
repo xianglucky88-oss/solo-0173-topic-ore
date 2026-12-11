@@ -31,6 +31,11 @@
       "id": "corpus",
       "responsibility": "语料事务编辑、词项身份迁移和原始文本指纹",
       "path": "src/corpus"
+    },
+    {
+      "id": "federated",
+      "responsibility": "原文不出端的分站复算、共享词表、闭区间权重判定与无原文交接",
+      "path": "src/federated"
     }
   ],
   "workflows": [
